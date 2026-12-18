@@ -1,9 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { createDemoSales } from '../data/sales'
 import type { SalesDataset } from '../types/sales'
 
-const data = createDemoSales()
+const props = defineProps<{ data: SalesDataset }>()
 const collections: { key: keyof SalesDataset; label: string }[] = [
   { key: 'metadata', label: 'Metadata' },
   { key: 'albums', label: 'Albums' },
@@ -15,7 +14,7 @@ const collections: { key: keyof SalesDataset; label: string }[] = [
 const selected = ref<keyof SalesDataset>('metadata')
 const page = ref(1)
 const pageSize = 25
-const collection = computed(() => data[selected.value])
+const collection = computed(() => props.data[selected.value])
 const recordCount = computed(() => Array.isArray(collection.value) ? collection.value.length : 1)
 const pageCount = computed(() => Math.max(1, Math.ceil(recordCount.value / pageSize)))
 const firstRecord = computed(() => (page.value - 1) * pageSize + 1)
@@ -31,7 +30,7 @@ watch(selected, () => { page.value = 1 })
 </script>
 
 <template>
-  <main class="admin-data">
+  <section class="admin-data" lang="en">
     <header class="admin-header">
       <h1>Workshop data</h1>
       <p>This is the starting point for your seller dashboard. Inspect the fictional raw data below, then build your own management views.</p>
@@ -54,7 +53,7 @@ watch(selected, () => { page.value = 1 })
       </div>
       <pre tabindex="0" role="region" :aria-label="`Raw ${selected} JSON`"><code>{{ rawJson }}</code></pre>
     </section>
-  </main>
+  </section>
 </template>
 
 <style scoped>
