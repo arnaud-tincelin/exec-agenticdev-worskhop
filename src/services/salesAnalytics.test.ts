@@ -62,6 +62,13 @@ describe('filters and date validation', () => {
     expect(() => selectOrders(dataset, { ...filters(), startDate: 'nope' })).toThrow(/Invalid start date/)
     expect(() => selectOrders(dataset, { ...filters(), startDate: '2025-05-01', endDate: '2025-04-01' })).toThrow(/after/)
   })
+
+  it('rejects manually entered dates outside the dataset before chart enumeration', () => {
+    const bounds = { startDate: '2024-01-01', endDate: '2025-12-31' }
+    expect(validateDateRange('1000-01-01', '2025-12-31', bounds).errors).toContain('Start date 1000-01-01 is outside 2024-01-01..2025-12-31.')
+    expect(validateDateRange('2024-01-01', '9999-12-31', bounds).errors).toContain('End date 9999-12-31 is outside 2024-01-01..2025-12-31.')
+    expect(validateDateRange('2024-01-01', '2025-12-31', bounds).valid).toBe(true)
+  })
 })
 
 describe('selectOrders and KPIs', () => {

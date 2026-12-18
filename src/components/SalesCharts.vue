@@ -27,8 +27,8 @@ const emit = defineEmits<{
   'update:albumMeasure': [value: AlbumMeasure]
 }>()
 
-const usd = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'USD' })
-const usdRound = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 })
+const usd = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'USD', currencyDisplay: 'code' })
+const usdRound = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'USD', currencyDisplay: 'code', maximumFractionDigits: 0 })
 const int = new Intl.NumberFormat('fr-FR')
 const pct = new Intl.NumberFormat('fr-FR', { style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 })
 const money = (cents: number) => usd.format(cents / 100)

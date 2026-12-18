@@ -2,15 +2,6 @@
 import { computed } from 'vue'
 import type { BarRow } from '../types/salesCharts'
 
-export interface BarRow {
-  id: string
-  label: string
-  sublabel?: string
-  value: number
-  valueText: string
-  detailText?: string
-}
-
 const props = defineProps<{
   rows: BarRow[]
   axisTitle: string

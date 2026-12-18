@@ -45,7 +45,9 @@ export const createYearFilters = (year: number): SalesFilters => ({
 
 export const createDefaultFilters = (): SalesFilters => createYearFilters(DEFAULT_YEAR)
 
-export const validateDateRange = (startDate: string, endDate: string): DateRangeValidation => {
+export const validateDateRange = (
+  startDate: string, endDate: string, bounds?: { startDate: string; endDate: string }
+): DateRangeValidation => {
   const errors: string[] = []
   const start = parseUtcDay(startDate)
   const end = parseUtcDay(endDate)
@@ -53,6 +55,14 @@ export const validateDateRange = (startDate: string, endDate: string): DateRange
   if (end === null) errors.push(`Invalid end date "${endDate}": expected a real UTC date in YYYY-MM-DD format.`)
   if (start !== null && end !== null && start > end) {
     errors.push(`Start date ${startDate} is after end date ${endDate}.`)
+  }
+  if (bounds) {
+    if (start !== null && (startDate < bounds.startDate || startDate > bounds.endDate)) {
+      errors.push(`Start date ${startDate} is outside ${bounds.startDate}..${bounds.endDate}.`)
+    }
+    if (end !== null && (endDate < bounds.startDate || endDate > bounds.endDate)) {
+      errors.push(`End date ${endDate} is outside ${bounds.startDate}..${bounds.endDate}.`)
+    }
   }
   return { valid: errors.length === 0, errors }
 }
