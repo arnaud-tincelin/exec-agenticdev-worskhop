@@ -3,7 +3,7 @@
     <span class="app-brand">ALBUM COLLECTION</span>
     <button @click="isAdmin = !isAdmin">{{ isAdmin ? 'Logout' : 'Admin login' }}</button>
   </nav>
-  <AdminDataView v-if="isAdmin" />
+  <AdminDashboard v-if="isAdmin" />
   <div v-else class="app">
     <header class="header">
       <h1>🎵 Album Collection</h1>
@@ -39,7 +39,7 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import AlbumCard from './components/AlbumCard.vue'
-import AdminDataView from './components/AdminDataView.vue'
+import AdminDashboard from './components/AdminDashboard.vue'
 import type { Album } from './types/album'
 import { loadAlbums, resetAlbums } from './services/albumStorage'
 

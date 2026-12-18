@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { calculateChange } from '../services/salesAnalytics'
 
 interface KpiValues {
   salesCents: number
@@ -20,8 +21,8 @@ const integer = new Intl.NumberFormat('fr-FR')
 const percent = new Intl.NumberFormat('fr-FR', { style: 'percent', signDisplay: 'always', minimumFractionDigits: 1, maximumFractionDigits: 1 })
 
 function variation(value: number | null, base: number | null): string {
-  if (value === null || base === null || base === 0) return 'Non calculable'
-  return percent.format((value - base) / base)
+  const change = calculateChange(value, base)
+  return change === null ? 'Non calculable' : percent.format(change)
 }
 
 const cards = computed(() => [
