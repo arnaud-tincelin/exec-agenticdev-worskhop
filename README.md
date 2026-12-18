@@ -1,6 +1,6 @@
 # Workshop — Du besoin métier au dashboard avec Copilot App
 
-Vous gérez une boutique d'albums de musique. Vous disposez de deux années de données de vente, mais l'espace administrateur les affiche uniquement sous forme de données brutes.
+Vous gérez une boutique d'albums de musique. Vous disposez de deux années de données de vente fictives et d'un dashboard administrateur pour les explorer.
 
 **Votre mission :** utiliser GitHub Copilot dans Copilot App pour transformer ces données en un dashboard utile, puis préparer une présentation PowerPoint de vos analyses.
 
@@ -22,14 +22,26 @@ Dans Copilot App, demandez simplement :
 Ouvrez l'adresse indiquée, normalement **http://localhost:3001**, puis :
 
 1. Parcourez la boutique et ses albums.
-2. Cliquez sur **Admin login** pour ouvrir l'espace administrateur.
-3. Explorez les collections avec **Data collection** et les boutons **Previous / Next**.
+2. Cliquez sur **Admin login** pour ouvrir le **Dashboard des ventes** (année 2025 par défaut).
+3. Passez à **Données brutes** pour explorer les collections avec **Data collection** et **Previous / Next**, puis revenez au dashboard sans perdre vos filtres.
 
 Vous pouvez consulter les albums, les magasins et la boutique en ligne, les clients fictifs, les événements saisonniers et les commandes. Le jeu de données couvre **2024 et 2025** : 30 albums, 10 magasins physiques, une boutique en ligne, 600 clients et 9 937 commandes.
 
-Le mode administrateur est une simulation : aucun identifiant n'est demandé. **Logout** permet de revenir à la boutique.
+Le mode administrateur est une simulation : aucun identifiant n'est demandé, le rechargement ferme la session. **Logout** permet de revenir à la boutique.
 
-*Capture à ajouter : l'application et les données brutes en mode administrateur.*
+Le dashboard comporte cinq cartes : **ventes brutes** (quantité × prix unitaire historique des lignes retenues, en USD), **commandes** distinctes comportant une ligne retenue, **albums vendus** (somme des quantités), **panier moyen** (ventes / commandes, ou « montant sélectionné par commande » si un produit est filtré) et **clients actifs** distincts. La moyenne est non calculable sans commande. Une base 2024 nulle donne une variation « Non calculable », jamais un pourcentage infini.
+
+Les filtres cumulables couvrent la période UTC inclusive (raccourcis 2024, 2025, toute la période), le canal, la région **du point de vente**, le point de vente, le genre et l'album recherché par titre ou artiste. Les dates saisies doivent rester entre les bornes du jeu de données ; une saisie invalide affiche une erreur plutôt qu'un graphique trompeur. La comparaison **2025 / 2024** est proposée uniquement pour l'année 2025 entière et utilise les mêmes filtres métier.
+
+Quatre graphiques suivent les mêmes lignes retenues que les cartes : **évolution des ventes** (mois ou jours, zéro pour les périodes sans ventes ; deux séries mensuelles en comparaison), **répartition magasins / Internet** (montants et parts), **classement des magasins physiques** (Internet exclu, commandes et moyenne visibles) et **top 10 des albums** (ventes USD ou quantités). La courbe se parcourt au clavier et ses montants exacts figurent aussi dans un tableau. Sous les graphiques, le tableau des commandes permet de chercher par identifiant de commande ou de client, titre ou artiste, puis de trier, paginer et déplier les lignes avec leurs prix historiques. **Cette recherche ne modifie pas les cartes ni les graphiques.**
+
+Trois parcours de démonstration :
+
+1. Ouvrir 2025, activer **Comparer 2025 à 2024** et confronter les cartes aux deux courbes mensuelles.
+2. Choisir un magasin physique, puis un album : seules les lignes de cet album contribuent aux montants ; comparer le top et la carte « Montant sélectionné par commande ».
+3. Rechercher une commande dans le tableau, ouvrir ses lignes et vérifier quantités et prix unitaires historiques ; la recherche reste locale au tableau. Utiliser **Données brutes** pour contrôler les données source.
+
+Les données, personnes et événements sont fictifs et locaux ; il n'y a ni authentification réelle, ni backend, ni service externe. Les coûts, taxes, remises, livraisons, remboursements et visites sont absents : **ni marge, ni bénéfice, ni taux de conversion** ne peuvent être calculés. La région d'Internet n'est pas une région géographique de clientèle. L'exploration datée des événements, des lancements et les comparaisons saisonnières normalisées sont reportées en phase 2 ; un zéro avant mise en vente n'implique pas une mauvaise performance. La collection personnelle reste distincte du catalogue de ventes.
 
 ## Étape 1 — Construire votre dashboard de ventes
 
@@ -57,7 +69,7 @@ Testez le résultat dans le navigateur et faites évoluer votre dashboard avec v
 
 **Vérifiez les chiffres, pas seulement le rendu.** Les montants des lignes de commande sont en centimes USD : les ventes se calculent avec la quantité multipliée par le prix unitaire historique. Les données ne permettent pas de calculer une marge et une corrélation saisonnière ne prouve pas une causalité.
 
-**Résultat attendu :** un dashboard fonctionnel qui répond aux principales questions de la réunion, avec des chiffres vérifiés et quelques enseignements que vous pouvez expliquer.
+**Résultat attendu :** un dashboard fonctionnel dont vous pouvez vérifier les chiffres et expliquer les limites.
 
 
 
@@ -94,7 +106,7 @@ Ouvrez le fichier généré, vérifiez le contenu et la lisibilité des diaposit
 ## Repères utiles
 
 - [Données de vente](src/data/sales.json) et [contrats TypeScript](src/types/sales.ts).
-- [Vue administrateur à faire évoluer](src/components/AdminDataView.vue).
+- [Dashboard administrateur](src/components/AdminDashboard.vue), [calculs](src/services/salesAnalytics.ts) et [vue des données brutes](src/components/AdminDataView.vue).
 - [Service de persistance des albums](src/services/albumStorage.ts) et [contrat Album](src/types/album.ts) à réutiliser si nécessaire. Préservez les données localStorage existantes et affichez explicitement les erreurs de lecture, de validation ou d'écriture.
 
 Pour un lancement manuel : `npm ci`, puis `npm run dev`. Après vos modifications : `npm test` et `npm run build`.
